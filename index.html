@@ -5,848 +5,1564 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DrawZero Animation Lab</title>
+
 <style>
 :root {
-    --bg: #090d18;
-    --panel: #111827;
-    --line: #26344b;
-    --text: #e8eef9;
-    --muted: #9aabc4;
-    --blue: #6ea8ff;
-    --cyan: #5de4dc;
+    --bg: #0b1020;
+    --panel: #131c31;
+    --panel2: #19243b;
+    --text: #e8eefc;
+    --muted: #9baaca;
+    --accent: #7c9cff;
+    --accent2: #55e6c1;
+    --border: #293653;
+    --code: #080d19;
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font: 15px/1.7 system-ui, sans-serif;
+    font-family: Inter, Arial, sans-serif;
+    line-height: 1.65;
 }
-a { color: var(--blue); text-decoration: none; }
-button { cursor: pointer; font: inherit; }
 
 header {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    height: 65px;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    padding: 0 5%;
-    background: #090d18ed;
-    border-bottom: 1px solid var(--line);
-    backdrop-filter: blur(15px);
+    padding: 65px 25px 55px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 20% 20%, #263c78 0, transparent 35%),
+        radial-gradient(circle at 80% 70%, #174d54 0, transparent 35%),
+        #10182b;
+    border-bottom: 1px solid var(--border);
 }
-.logo { font-size: 19px; font-weight: 850; }
-.logo span { color: var(--cyan); }
+
+header h1 {
+    font-size: clamp(2.3rem, 6vw, 4.5rem);
+    margin: 0 0 12px;
+    line-height: 1.1;
+}
+
+header p {
+    color: var(--muted);
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin: 15px auto 25px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 5px 12px;
+    background: #25375c;
+    border-radius: 20px;
+    color: #b8caff;
+    font-size: 0.8rem;
+    margin: 4px;
+}
 
 .layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
     max-width: 1450px;
     margin: auto;
-    display: grid;
-    grid-template-columns: 240px minmax(0,1fr);
-    gap: 40px;
-    padding: 100px 35px 70px;
 }
+
 aside {
+    padding: 25px 18px;
+    border-right: 1px solid var(--border);
     position: sticky;
-    top: 90px;
-    height: calc(100vh - 110px);
-    overflow: auto;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: #0d1425;
 }
+
+aside h3 {
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding-left: 10px;
+}
+
 aside a {
     display: block;
-    padding: 6px 10px;
     color: var(--muted);
-    border-radius: 6px;
-    font-size: 13px;
-}
-aside a:hover, aside a.active {
-    background: #17253b;
-    color: var(--cyan);
-}
-.side-label {
-    margin: 22px 0 8px;
-    color: #71839e;
-    font-size: 10px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-main { max-width: 1000px; min-width: 0; }
-.hero { padding: 25px 0 40px; }
-.eyebrow {
-    color: var(--cyan);
-    font-size: 11px;
-    letter-spacing: 2px;
-    font-weight: bold;
-}
-h1 {
-    font-size: clamp(40px,6vw,68px);
-    line-height: 1.05;
-    letter-spacing: -3px;
-}
-.gradient {
-    background: linear-gradient(100deg,#fff,#76b8ff,#69e8d6);
-    -webkit-background-clip: text;
-    color: transparent;
-}
-.lead { font-size: 18px; color: var(--muted); }
-h2 { font-size: 29px; letter-spacing: -.8px; }
-h3 { font-size: 19px; margin-bottom: 8px; }
-p { color: #c0cce0; }
-section {
-    padding: 32px 0;
-    border-top: 1px solid var(--line);
-}
-.stats, .grid2, .grid3 {
-    display: grid;
-    gap: 13px;
-    margin: 25px 0;
-}
-.stats { grid-template-columns: repeat(3,1fr); }
-.grid2 { grid-template-columns: repeat(2,1fr); }
-.grid3 { grid-template-columns: repeat(3,1fr); }
-.tile, .stat {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 16px;
-}
-.stat b { display: block; font-size: 24px; }
-.stat span, .tile p { color: var(--muted); font-size: 13px; }
-
-.callout {
-    background: #101e32;
-    border-left: 3px solid var(--blue);
-    padding: 15px;
+    text-decoration: none;
+    padding: 9px 12px;
     border-radius: 8px;
-    margin: 18px 0;
+    margin: 3px 0;
+    font-size: 0.93rem;
 }
-.codebox {
-    background: #080e19;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    margin: 16px 0;
-    overflow: hidden;
-}
-.codehead {
-    padding: 9px 13px;
-    display: flex;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 12px;
-}
-pre {
-    padding: 16px;
-    overflow-x: auto;
-    color: #dce8fa;
-    font: 13px/1.7 monospace;
-}
-code { color: #9fe6e0; }
-.copy, .demo button {
-    background: #17253a;
-    border: 1px solid #344963;
+
+aside a:hover {
     color: white;
-    border-radius: 6px;
-    padding: 5px 10px;
+    background: var(--panel2);
 }
-table { width: 100%; border-collapse: collapse; margin: 15px 0; }
-td, th {
-    padding: 10px;
-    border-bottom: 1px solid var(--line);
-    text-align: left;
+
+main {
+    padding: 35px;
+    min-width: 0;
 }
-th { color: var(--blue); }
-td { color: #c5d2e6; }
-.demo {
-    background: #0a101c;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 14px;
+
+section {
+    margin-bottom: 65px;
+    scroll-margin-top: 25px;
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+h3 {
+    margin-top: 25px;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-top: 0;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
     margin: 20px 0;
 }
-.demo-top {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 12px;
-}
-canvas {
-    width: 100%;
-    aspect-ratio: 16/9;
-    background: #050a13;
-    border-radius: 8px;
-    display: block;
-}
-.search {
-    width: 100%;
-    padding: 10px;
-    background: #101a2a;
-    color: white;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-}
-.quiz {
-    padding: 18px;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 10px;
+
+.codebox {
+    position: relative;
+    background: var(--code);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
     margin: 15px 0;
 }
-.quiz button {
+
+.codebox pre {
+    padding: 20px;
+    margin: 0;
+    overflow-x: auto;
+    color: #c8d8ff;
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.copy {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    border: 1px solid var(--border);
+    background: #1c2942;
+    color: white;
+    padding: 6px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button {
+    background: var(--accent);
+    border: none;
+    color: #071020;
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 4px;
+}
+
+button:hover {
+    filter: brightness(1.12);
+}
+
+button.secondary {
+    background: #273653;
+    color: white;
+}
+
+button.green {
+    background: var(--accent2);
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    background: #080d19;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.visual {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin: 20px 0;
+}
+
+.visual h3 {
+    margin-top: 0;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.controls label {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+input[type="range"] {
+    accent-color: var(--accent);
+    max-width: 150px;
+}
+
+input[type="number"] {
+    width: 75px;
+    padding: 7px;
+    background: var(--code);
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.explanation {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.playground {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 230px;
+    resize: vertical;
+    background: var(--code);
+    color: #c8d8ff;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 14px;
+    font-family: monospace;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.output {
+    color: var(--muted);
+    font-size: 0.85rem;
+    min-height: 25px;
+}
+
+.quiz-question {
+    background: var(--panel2);
+    padding: 15px;
+    border-radius: 9px;
+    margin: 15px 0;
+}
+
+.quiz-question button {
     display: block;
     width: 100%;
     text-align: left;
-    padding: 10px;
-    margin: 7px 0;
-    background: #101a2a;
+    background: #263653;
     color: white;
-    border: 1px solid var(--line);
-    border-radius: 7px;
+    font-weight: 400;
 }
-.quiz .correct { border-color: #7ee0a3; }
-.quiz .wrong { border-color: #ff818d; }
+
+.quiz-question button.correct {
+    background: #17694e;
+}
+
+.quiz-question button.wrong {
+    background: #853c4b;
+}
+
 footer {
-    padding: 30px 0;
+    text-align: center;
+    padding: 35px;
     color: var(--muted);
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--border);
 }
-@media(max-width:850px) {
-    .layout { grid-template-columns: 1fr; padding: 90px 18px 40px; }
-    aside { display: none; }
-    .grid3 { grid-template-columns: 1fr 1fr; }
-}
-@media(max-width:550px) {
-    .grid2,.grid3,.stats { grid-template-columns: 1fr; }
-    h1 { letter-spacing: -1px; }
+
+@media(max-width: 850px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    aside {
+        position: relative;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    aside nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-    <div class="logo">DRAW<span>ZERO</span> / ANIMATION LAB</div>
+    <span class="tag">PYTHON</span>
+    <span class="tag">DRAWZERO</span>
+    <span class="tag">ANIMATION</span>
+
+    <h1>DrawZero Animation Lab</h1>
+
+    <p>
+        The ultimate guide to creating smooth, interactive and
+        impressive animations using DrawZero.
+    </p>
 </header>
 
 <div class="layout">
 
 <aside>
-    <input class="search" id="search" placeholder="Search guide...">
-    <div class="side-label">FUNDAMENTALS</div>
-    <a href="#intro">Introduction</a>
-    <a href="#loop">Animation loop</a>
-    <a href="#coordinates">Coordinates</a>
-    <div class="side-label">TECHNIQUES</div>
-    <a href="#movement">Movement</a>
-    <a href="#physics">Physics</a>
-    <a href="#rotation">Rotation</a>
-    <a href="#easing">Smooth curves</a>
-    <a href="#trails">Trails and glow</a>
-    <a href="#particles">Particles</a>
-    <div class="side-label">ADVANCED</div>
-    <a href="#interaction">Interaction</a>
-    <a href="#states">Animation states</a>
-    <a href="#games">Game animation</a>
-    <a href="#performance">Performance</a>
-    <a href="#projects">Projects</a>
-    <a href="#quiz">Quiz</a>
-    <a href="#reference">API reference</a>
+    <h3>Contents</h3>
+    <nav>
+        <a href="#intro">Introduction</a>
+        <a href="#basics">Animation basics</a>
+        <a href="#movement">Movement</a>
+        <a href="#sine">Sine waves</a>
+        <a href="#gravity">Gravity</a>
+        <a href="#circular">Circular motion</a>
+        <a href="#easing">Easing</a>
+        <a href="#trails">Trails</a>
+        <a href="#particles">Particles</a>
+        <a href="#trajectory">Trajectory</a>
+        <a href="#playground">Your own code</a>
+        <a href="#quiz">Quiz</a>
+    </nav>
 </aside>
 
 <main>
 
-<div class="hero" id="intro">
-    <div class="eyebrow">THE COMPLETE PRACTICAL HANDBOOK</div>
-    <h1><span class="gradient">The Ultimate Guide</span><br>to DrawZero Animations</h1>
-    <p class="lead">
-        Master Python animations. Learn movement, physics,
-        particles, smooth transitions, visual effects and
-        complete interactive games.
-    </p>
-    <p><a href="#loop">Start learning ↓</a></p>
+<section id="intro">
+    <h2>Welcome to DrawZero</h2>
+    <p class="subtitle">Learn how to make animations from scratch.</p>
 
-    <div class="stats">
-        <div class="stat"><b>30 FPS</b><span>Default animation rhythm</span></div>
-        <div class="stat"><b>1000 × 1000</b><span>Default canvas</span></div>
-        <div class="stat"><b>Python</b><span>Your animation language</span></div>
+    <div class="card">
+        DrawZero allows you to create graphics and animations using
+        Python. The key to animation is changing something slightly
+        many times per second.
+
+        <p>
+            Instead of drawing an object once, you repeatedly update
+            its position, clear the screen and draw it again.
+        </p>
     </div>
-
-    <div class="callout">
-        <b>The big idea:</b> An animation is a sequence of drawings.
-        Every frame, update your variables, clear or fade the previous
-        frame, then draw everything again.
-    </div>
-</div>
-
-<section id="loop">
-<h2>1. The Animation Loop</h2>
-<p>The animation loop is the engine of every DrawZero animation.</p>
-
-<div class="codebox">
-<div class="codehead"><span>Basic animation</span><button class="copy">Copy</button></div>
-<pre><code>from drawzero import *
-
-while True:
-    tick()
-    clear()
-
-    # Update variables
-    # Draw objects</code></pre>
-</div>
-
-<table>
-<tr><th>Function</th><th>Purpose</th></tr>
-<tr><td>tick()</td><td>Maintains timing and processes events.</td></tr>
-<tr><td>clear()</td><td>Clears the screen.</td></tr>
-<tr><td>fill()</td><td>Fills the screen with a color.</td></tr>
-<tr><td>fps()</td><td>Displays the current frame rate.</td></tr>
-<tr><td>sleep()</td><td>Waits while processing events.</td></tr>
-</table>
 </section>
 
-<section id="coordinates">
-<h2>2. Coordinates and Time</h2>
-<p>The default canvas is 1000 × 1000.</p>
-<ul>
-<li>(0, 0) is the top-left corner.</li>
-<li>X increases towards the right.</li>
-<li>Y increases downwards.</li>
-</ul>
-<div class="codebox">
-<div class="codehead"><span>Movement</span><button class="copy">Copy</button></div>
-<pre><code>x += 5
-y += 2</code></pre>
-</div>
-<p>At 30 FPS, adding 5 to x each frame means approximately 150 units per second.</p>
+<section id="basics">
+    <h2>1. Animation basics</h2>
 
-<h3>Delta time</h3>
-<p>Use elapsed time to make movement independent of frame rate.</p>
-<div class="codebox">
-<div class="codehead"><span>Time-based movement</span><button class="copy">Copy</button></div>
-<pre><code>from time import time
+    <p>
+        Most animations follow the same structure:
+    </p>
 
-previous = time()
+    <ol>
+        <li>Update the object's properties.</li>
+        <li>Clear the previous frame.</li>
+        <li>Draw the object at its new position.</li>
+        <li>Repeat.</li>
+    </ol>
 
-while True:
-    tick()
+    <div class="codebox">
+        <button class="copy" onclick="copyCode(this)">Copy</button>
+        <pre><code>from drawzero import *
 
-    now = time()
-    dt = now - previous
-    previous = now
+x = 100
 
-    x += speed * dt</code></pre>
-</div>
+def draw():
+    global x
+
+    clear()
+    circle(x, 300, 30, color="blue")
+
+    x += 2
+
+run()</code></pre>
+    </div>
+
+    <p class="explanation">
+        Here, the circle moves two pixels to the right every frame.
+        The variable x controls its horizontal position.
+    </p>
 </section>
 
 <section id="movement">
-<h2>3. Movement Techniques</h2>
-<p>Movement can be linear, circular, oscillating or based on custom mathematical formulas.</p>
+    <h2>2. Smooth movement</h2>
 
-<div class="demo">
-<div class="demo-top">
-<b>Interactive movement playground</b>
-<div>
-<button data-mode="linear">Linear</button>
-<button data-mode="wave">Wave</button>
-<button data-mode="circle">Circle</button>
-<button data-mode="bounce">Bounce</button>
-</div>
-</div>
-<canvas id="movement" width="900" height="500"></canvas>
-<p id="modeText">Linear movement.</p>
-</div>
+    <p>
+        To move an object, change its coordinates over time.
+        The simplest method is adding a constant amount every frame.
+    </p>
 
-<h3>Linear movement</h3>
-<div class="codebox">
-<div class="codehead"><span>Python</span><button class="copy">Copy</button></div>
-<pre><code>x += speed</code></pre>
-</div>
+    <div class="codebox">
+        <button class="copy" onclick="copyCode(this)">Copy</button>
+        <pre><code>x = 100
+y = 300
+speed = 3
 
-<h3>Wave movement</h3>
-<div class="codebox">
-<div class="codehead"><span>Python</span><button class="copy">Copy</button></div>
-<pre><code>from math import sin
+def draw():
+    global x
 
-y = center_y + amplitude * sin(t * frequency)</code></pre>
-</div>
+    clear()
+    circle(x, y, 25, color="cyan")
+
+    x += speed
+
+    if x > 950:
+        x = 50
+
+run()</code></pre>
+    </div>
+
+    <div class="visual">
+        <h3>Visualization: horizontal movement</h3>
+        <canvas id="movementCanvas" width="800" height="260"></canvas>
+
+        <div class="controls">
+            <label>Speed</label>
+            <input id="movementSpeed" type="range" min="1" max="12" value="4">
+            <span id="movementSpeedValue">4</span>
+            <button class="secondary" onclick="resetMovement()">Reset</button>
+        </div>
+    </div>
+
+    <p class="explanation">
+        Increasing the speed makes the circle travel further during
+        each frame. Try different values.
+    </p>
 </section>
 
-<section id="physics">
-<h2>4. Physics and Bouncing</h2>
-<p>Velocity changes position. Acceleration changes velocity.</p>
-<div class="callout">
-    position += velocity<br>
-    velocity += acceleration
-</div>
-<h3>Gravity and bouncing</h3>
-<div class="codebox">
-<div class="codehead"><span>Bouncing ball</span><button class="copy">Copy</button></div>
-<pre><code>from drawzero import *
+<section id="sine">
+    <h2>3. Sine waves</h2>
 
-x = 500
-y = 100
-vx = 4
-vy = 0
-gravity = 0.35
-radius = 25
-floor = 900
+    <p>
+        Sine functions are extremely useful for smooth oscillating
+        movement. They can make objects float, wave or move up and down.
+    </p>
 
-while True:
-    tick()
+    <div class="codebox">
+        <button class="copy" onclick="copyCode(this)">Copy</button>
+        <pre><code>from math import sin
+
+t = 0
+
+def draw():
+    global t
+
     clear()
 
-    vy += gravity
-    x += vx
-    y += vy
+    y = 300 + sin(t) * 100
 
-    if y + radius > floor:
-        y = floor - radius
-        vy = -vy * 0.85
+    circle(400, y, 25, color="cyan")
 
-    filled_circle('orange', (x, y), radius)
-    line('white', (0, floor), (1000, floor))</code></pre>
-</div>
-<p>The 0.85 coefficient removes energy after every bounce.</p>
+    t += 0.05
+
+run()</code></pre>
+    </div>
+
+    <div class="visual">
+        <h3>Visualization: sine wave movement</h3>
+        <canvas id="sineCanvas" width="800" height="280"></canvas>
+
+        <div class="controls">
+            <label>Amplitude</label>
+            <input id="sineAmplitude" type="range" min="10" max="120" value="70">
+            <span id="sineAmplitudeValue">70</span>
+            <label>Frequency</label>
+            <input id="sineFrequency" type="range" min="1" max="20" value="5">
+            <span id="sineFrequencyValue">5</span>
+        </div>
+    </div>
+
+    <p class="explanation">
+        The amplitude controls how far the object moves from its
+        central position. Frequency controls how quickly it oscillates.
+    </p>
 </section>
 
-<section id="rotation">
-<h2>5. Rotation and Circular Motion</h2>
-<p>Sine and cosine are essential for circular animations.</p>
-<div class="codebox">
-<div class="codehead"><span>Orbiting object</span><button class="copy">Copy</button></div>
-<pre><code>from drawzero import *
-from math import sin, cos
+<section id="gravity">
+    <h2>4. Gravity and bouncing</h2>
+
+    <p>
+        Gravity increases an object's downward velocity over time.
+        When the object hits the ground, its velocity can be reversed.
+    </p>
+
+    <div class="codebox">
+        <button class="copy" onclick="copyCode(this)">Copy</button>
+        <pre><code>y = 100
+velocity = 0
+gravity = 0.5
+bounce = 0.85
+ground = 700
+
+def draw():
+    global y, velocity
+
+    clear()
+
+    velocity += gravity
+    y += velocity
+
+    if y > ground:
+        y = ground
+        velocity *= -bounce
+
+    circle(400, y, 30, color="orange")
+
+run()</code></pre>
+    </div>
+
+    <div class="visual">
+        <h3>Visualization: bouncing ball</h3>
+        <canvas id="gravityCanvas" width="800" height="300"></canvas>
+
+        <div class="controls">
+            <label>Gravity</label>
+            <input id="gravityValue" type="range" min="0.1" max="1.5" step="0.1" value="0.5">
+            <span id="gravityLabel">0.5</span>
+            <label>Bounce</label>
+            <input id="bounceValue" type="range" min="0.3" max="1" step="0.05" value="0.85">
+            <span id="bounceLabel">0.85</span>
+            <button class="secondary" onclick="resetGravity()">Restart</button>
+        </div>
+    </div>
+
+    <p class="explanation">
+        A bounce value close to 1 preserves more energy. A smaller
+        value makes the ball lose more energy after every collision.
+    </p>
+</section>
+
+<section id="circular">
+    <h2>5. Circular motion</h2>
+
+    <p>
+        Circular motion can be created using sine and cosine.
+        The angle increases over time, changing the object's position.
+    </p>
+
+    <div class="codebox">
+        <button class="copy" onclick="copyCode(this)">Copy</button>
+        <pre><code>from math import sin, cos
 
 angle = 0
+radius = 120
 
-while True:
-    tick()
+def draw():
+    global angle
+
     clear()
 
-    x = 500 + 200 * cos(angle)
-    y = 500 + 200 * sin(angle)
+    x = 400 + cos(angle) * radius
+    y = 300 + sin(angle) * radius
 
-    filled_circle('yellow', (500, 500), 35)
-    filled_circle('cyan', (x, y), 18)
+    circle(400, 300, 8, color="white")
+    circle(x, y, 25, color="cyan")
 
-    angle += 0.04</code></pre>
-</div>
-<h3>Point calculations with Pt</h3>
-<div class="codebox">
-<div class="codehead"><span>Pt example</span><button class="copy">Copy</button></div>
-<pre><code>from drawzero import *
+    angle += 0.04
 
-A = Pt(100, 200)
-step = Pt(5, 2)
+run()</code></pre>
+    </div>
 
-for i in range(100):
-    tick()
-    clear()
-    position = A + step * i
-    filled_circle(C.cyan, position, 10)</code></pre>
-</div>
+    <div class="visual">
+        <h3>Visualization: circular orbit</h3>
+        <canvas id="circularCanvas" width="800" height="320"></canvas>
+
+        <div class="controls">
+            <label>Radius</label>
+            <input id="orbitRadius" type="range" min="30" max="140" value="100">
+            <span id="orbitRadiusValue">100</span>
+            <label>Speed</label>
+            <input id="orbitSpeed" type="range" min="1" max="20" value="6">
+            <span id="orbitSpeedValue">6</span>
+        </div>
+    </div>
+
+    <p class="explanation">
+        Circular movement is useful for planets, rotating objects,
+        orbiting particles and many game effects.
+    </p>
 </section>
 
 <section id="easing">
-<h2>6. Smooth Curves and Easing</h2>
-<p>Easing makes animations feel natural instead of robotic.</p>
-<table>
-<tr><th>Type</th><th>Formula</th><th>Effect</th></tr>
-<tr><td>Linear</td><td>t</td><td>Constant speed</td></tr>
-<tr><td>Ease in</td><td>t²</td><td>Slow start</td></tr>
-<tr><td>Ease out</td><td>1-(1-t)²</td><td>Slow finish</td></tr>
-<tr><td>Ease in-out</td><td>3t²-2t³</td><td>Slow start and finish</td></tr>
-</table>
-<div class="codebox">
-<div class="codehead"><span>Smooth movement</span><button class="copy">Copy</button></div>
-<pre><code>progress = min(1, progress + 0.01)
+    <h2>6. Easing and acceleration</h2>
 
-eased = 3 * progress**2 - 2 * progress**3
+    <p>
+        Constant speed can look mechanical. Easing makes movement
+        start slowly, accelerate and then slow down.
+    </p>
 
-x = start_x + (end_x - start_x) * eased
-y = start_y + (end_y - start_y) * eased</code></pre>
-</div>
+    <div class="codebox">
+        <button class="copy" onclick="copyCode(this)">Copy</button>
+        <pre><code>start = 100
+end = 700
+t = 0
+
+def draw():
+    global t
+
+    clear()
+
+    t += 0.01
+
+    if t > 1:
+        t = 0
+
+    eased = t * t * (3 - 2 * t)
+
+    x = start + (end - start) * eased
+
+    circle(x, 300, 25, color="cyan")
+
+run()</code></pre>
+    </div>
+
+    <div class="visual">
+        <h3>Visualization: easing</h3>
+        <canvas id="easingCanvas" width="800" height="280"></canvas>
+
+        <div class="controls">
+            <button class="secondary" onclick="easingMode='linear'">Linear</button>
+            <button class="secondary" onclick="easingMode='smooth'">Smooth</button>
+            <button class="secondary" onclick="easingMode='easeIn'">Ease in</button>
+            <button class="secondary" onclick="easingMode='easeOut'">Ease out</button>
+        </div>
+        <p class="explanation" id="easingLabel">Current mode: Smooth</p>
+    </div>
 </section>
 
 <section id="trails">
-<h2>7. Trails, Transparency and Glow</h2>
-<p>Instead of clearing the screen completely, cover it with a partially transparent layer.</p>
-<div class="codebox">
-<div class="codehead"><span>Motion trail</span><button class="copy">Copy</button></div>
-<pre><code>while True:
-    tick()
-    fill('black', alpha=20)
+    <h2>7. Trails and transparency</h2>
 
-    x += speed
-    filled_circle('cyan', (x, y), 20)</code></pre>
-</div>
-<p>A smaller alpha creates longer trails.</p>
-<h3>Layered glow</h3>
-<div class="codebox">
-<div class="codehead"><span>Glow effect</span><button class="copy">Copy</button></div>
-<pre><code>filled_circle('cyan', (x,y), 55, alpha=25)
-filled_circle('cyan', (x,y), 38, alpha=55)
-filled_circle('cyan', (x,y), 22, alpha=130)
-filled_circle('white', (x,y), 10)</code></pre>
-</div>
+    <p>
+        Instead of completely clearing the screen every frame, draw
+        a transparent rectangle over the previous frame. This creates
+        a fading trail.
+    </p>
+
+    <div class="codebox">
+        <button class="copy" onclick="copyCode(this)">Copy</button>
+        <pre><code>x = 100
+
+def draw():
+    global x
+
+    rectangle(0, 0, 1000, 700,
+              color=(0, 0, 0, 25))
+
+    circle(x, 300, 20, color="cyan")
+
+    x += 4
+
+    if x > 900:
+        x = 100
+
+run()</code></pre>
+    </div>
+
+    <div class="visual">
+        <h3>Visualization: fading trail</h3>
+        <canvas id="trailCanvas" width="800" height="280"></canvas>
+
+        <div class="controls">
+            <label>Trail strength</label>
+            <input id="trailStrength" type="range" min="2" max="60" value="15">
+            <span id="trailStrengthValue">15</span>
+            <button class="secondary" onclick="clearTrail()">Clear</button>
+        </div>
+    </div>
+
+    <p class="explanation">
+        Smaller transparency values create longer trails.
+        Larger values make old frames disappear faster.
+    </p>
 </section>
 
 <section id="particles">
-<h2>8. Particle Systems</h2>
-<p>Particles are small objects with their own position, velocity and lifetime.</p>
-<div class="codebox">
-<div class="codehead"><span>Particle system</span><button class="copy">Copy</button></div>
-<pre><code>from drawzero import *
-from random import uniform
-from math import sin, cos
+    <h2>8. Particle explosions</h2>
+
+    <p>
+        Particle effects are made from many small objects moving in
+        different directions. Each particle has its own position,
+        velocity and lifetime.
+    </p>
+
+    <div class="codebox">
+        <button class="copy" onclick="copyCode(this)">Copy</button>
+        <pre><code>from random import uniform
 
 particles = []
 
-for i in range(70):
-    angle = uniform(0, 6.28)
-    speed = uniform(2, 8)
+def explode(x, y):
+    for i in range(50):
+        particles.append({
+            "x": x,
+            "y": y,
+            "vx": uniform(-5, 5),
+            "vy": uniform(-5, 5),
+            "life": 60
+        })
 
-    particles.append([
-        500, 500,
-        cos(angle) * speed,
-        sin(angle) * speed,
-        60
-    ])
-
-while True:
-    tick()
+def draw():
     clear()
-
-    alive = []
 
     for p in particles:
-        p[0] += p[2]
-        p[1] += p[3]
-        p[3] += 0.08
-        p[4] -= 1
+        p["x"] += p["vx"]
+        p["y"] += p["vy"]
+        p["life"] -= 1
 
-        if p[4] > 0:
-            alive.append(p)
-            filled_circle('orange', (p[0], p[1]), 4)
+        circle(p["x"], p["y"], 3,
+               color="orange")
 
-    particles = alive</code></pre>
-</div>
-<p>Particle systems can create fireworks, smoke, snow, sparks and explosions.</p>
+    particles[:] = [
+        p for p in particles if p["life"] > 0
+    ]
+
+run()</code></pre>
+    </div>
+
+    <div class="visual">
+        <h3>Visualization: particle explosion</h3>
+        <canvas id="particleCanvas" width="800" height="320"></canvas>
+        <div class="controls">
+            <button class="green" onclick="explodeParticles()">Explode!</button>
+            <button class="secondary" onclick="clearParticles()">Clear</button>
+            <label>Particles</label>
+            <input id="particleCount" type="range" min="10" max="200" value="80">
+            <span id="particleCountValue">80</span>
+        </div>
+    </div>
 </section>
 
-<section id="interaction">
-<h2>9. Keyboard and Mouse Interaction</h2>
-<p>Use DrawZero's input helpers and event lists to control animations.</p>
-<div class="codebox">
-<div class="codehead"><span>Keyboard movement pattern</span><button class="copy">Copy</button></div>
-<pre><code>from drawzero import *
+<section id="trajectory">
+    <h2>9. Trajectory prediction</h2>
 
-x = 500
+    <p>
+        You can predict where a moving object will travel by
+        simulating its movement before actually launching it.
+    </p>
+
+    <div class="codebox">
+        <button class="copy" onclick="copyCode(this)">Copy</button>
+        <pre><code>x = 100
 y = 500
-speed = 6
 
-while True:
-    tick()
+vx = 8
+vy = -12
+gravity = 0.4
 
-    if K.left in keysdown:
-        x -= speed
-    if K.right in keysdown:
-        x += speed
-    if K.up in keysdown:
-        y -= speed
-    if K.down in keysdown:
-        y += speed
+def draw():
+    global x, y, vx, vy
 
     clear()
-    filled_circle('cyan', (x,y), 25)</code></pre>
-</div>
-<p>Check your installed version's input documentation to distinguish key-press events from continuously held keys.</p>
+
+    x += vx
+    y += vy
+    vy += gravity
+
+    circle(x, y, 15, color="orange")
+
+run()</code></pre>
+    </div>
+
+    <div class="visual">
+        <h3>Visualization: projectile trajectory</h3>
+        <canvas id="trajectoryCanvas" width="800" height="350"></canvas>
+
+        <div class="controls">
+            <label>Horizontal velocity</label>
+            <input id="trajectoryVX" type="range" min="2" max="18" value="9">
+            <span id="trajectoryVXValue">9</span>
+            <label>Vertical velocity</label>
+            <input id="trajectoryVY" type="range" min="4" max="20" value="13">
+            <span id="trajectoryVYValue">13</span>
+            <button class="green" onclick="launchProjectile()">Launch</button>
+            <button class="secondary" onclick="resetProjectile()">Reset</button>
+        </div>
+    </div>
+
+    <p class="explanation">
+        The dotted line shows the predicted path. The actual ball
+        follows the same physics simulation.
+    </p>
 </section>
 
-<section id="states">
-<h2>10. Animation States</h2>
-<p>Divide complex animations into separate states.</p>
-<div class="codebox">
-<div class="codehead"><span>State machine</span><button class="copy">Copy</button></div>
-<pre><code>state = 'intro'
-timer = 0
+<section id="playground">
+    <h2>10. Your own animation playground</h2>
 
-while True:
-    tick()
-    clear()
-    timer += 1
+    <p class="subtitle">
+        Write JavaScript code and run your own animation.
+    </p>
 
-    if state == 'intro':
-        # Draw intro
-        if timer > 90:
-            state = 'playing'
-            timer = 0
+    <div class="card">
+        <strong>How it works</strong>
+        <p class="explanation">
+            This playground runs JavaScript in your browser. It uses
+            a canvas with a drawing context called <code>ctx</code>.
+            Your code runs once per animation frame inside
+            <code>draw()</code>.
+        </p>
+        <p class="explanation">
+            Available variables: <code>ctx</code>, <code>canvas</code>,
+            <code>width</code>, <code>height</code>, and <code>time</code>.
+        </p>
+    </div>
 
-    elif state == 'playing':
-        # Gameplay
-        pass
+    <div class="playground">
+        <h3>Code editor</h3>
 
-    elif state == 'game_over':
-        # Game over screen
-        pass</code></pre>
-</div>
-</section>
+        <textarea id="userCode" spellcheck="false">function draw() {
+    ctx.fillStyle = "#080d19";
+    ctx.fillRect(0, 0, width, height);
 
-<section id="games">
-<h2>11. Animation Techniques for Games</h2>
-<div class="grid2">
-<div class="tile"><h3>Trajectory prediction</h3><p>Simulate future positions using copies of velocity and position.</p></div>
-<div class="tile"><h3>Camera movement</h3><p>Render world objects relative to a camera offset.</p></div>
-<div class="tile"><h3>Collision detection</h3><p>Compare the distance between two circle centres.</p></div>
-<div class="tile"><h3>Screen shake</h3><p>Temporarily move the camera after an impact.</p></div>
-<div class="tile"><h3>Combo effects</h3><p>Combine timers, scale and particles.</p></div>
-<div class="tile"><h3>Difficulty curves</h3><p>Gradually increase speed as the player progresses.</p></div>
-</div>
-<h3>Circle collision</h3>
-<div class="codebox">
-<div class="codehead"><span>Collision detection</span><button class="copy">Copy</button></div>
-<pre><code>from math import sqrt
+    const x = width / 2 + Math.sin(time * 0.03) * 200;
+    const y = height / 2;
 
-dx = x1 - x2
-dy = y1 - y2
+    ctx.beginPath();
+    ctx.arc(x, y, 25, 0, Math.PI * 2);
+    ctx.fillStyle = "#55e6c1";
+    ctx.fill();
+}</textarea>
 
-distance = sqrt(dx*dx + dy*dy)
+        <div class="controls">
+            <button class="green" onclick="runUserCode()">Run code</button>
+            <button class="secondary" onclick="stopUserCode()">Stop</button>
+            <button class="secondary" onclick="resetUserCode()">Reset editor</button>
+        </div>
 
-if distance < radius1 + radius2:
-    # Collision!
-    pass</code></pre>
-</div>
-</section>
+        <p id="userOutput" class="output">Ready.</p>
 
-<section id="performance">
-<h2>12. Performance and Smoothness</h2>
-<ul>
-<li>Call tick() once per frame.</li>
-<li>Avoid unnecessary calculations.</li>
-<li>Do not create thousands of particles unnecessarily.</li>
-<li>Use fps() to monitor performance.</li>
-<li>Use delta time for consistent movement.</li>
-<li>Separate updating from drawing.</li>
-</ul>
-<div class="codebox">
-<div class="codehead"><span>FPS counter</span><button class="copy">Copy</button></div>
-<pre><code>while True:
-    tick()
-    clear()
+        <canvas id="userCanvas" width="800" height="350"></canvas>
+    </div>
 
-    # Animation
-    filled_circle('cyan', (500,500), 40)
+    <div class="card">
+        <h3>Try these examples</h3>
 
-    fps()</code></pre>
-</div>
-</section>
-
-<section id="projects">
-<h2>13. Projects to Master DrawZero</h2>
-<div class="grid2">
-<div class="tile"><h3>01. Bouncing Ball</h3><p>Gravity, velocity and collisions.</p></div>
-<div class="tile"><h3>02. Solar System</h3><p>Orbits and circular movement.</p></div>
-<div class="tile"><h3>03. Fireworks</h3><p>Particles, trails and glow.</p></div>
-<div class="tile"><h3>04. Slingshot Game</h3><p>Mouse interaction and trajectories.</p></div>
-<div class="tile"><h3>05. Endless Runner</h3><p>Obstacles, collisions and increasing speed.</p></div>
-<div class="tile"><h3>06. Wave Game</h3><p>Curves, obstacles and smooth animation.</p></div>
-</div>
+        <button class="secondary" onclick="loadExample('bounce')">Bouncing ball</button>
+        <button class="secondary" onclick="loadExample('orbit')">Orbit</button>
+        <button class="secondary" onclick="loadExample('wave')">Wave</button>
+        <button class="secondary" onclick="loadExample('rain')">Rain</button>
+    </div>
 </section>
 
 <section id="quiz">
-<h2>14. Test Your Knowledge</h2>
-<div class="quiz">
-<b>What does tick() do?</b>
-<button data-answer="wrong">Draws a circle</button>
-<button data-answer="correct">Maintains timing and processes events</button>
-<button data-answer="wrong">Clears the screen</button>
-<p class="result"></p>
-</div>
-<div class="quiz">
-<b>What creates circular movement?</b>
-<button data-answer="wrong">min() and max()</button>
-<button data-answer="correct">sin() and cos()</button>
-<button data-answer="wrong">abs() and sqrt()</button>
-<p class="result"></p>
-</div>
-<div class="quiz">
-<b>What does delta time measure?</b>
-<button data-answer="correct">Time elapsed since the previous frame</button>
-<button data-answer="wrong">Number of particles</button>
-<button data-answer="wrong">Circle radius</button>
-<p class="result"></p>
-</div>
-</section>
+    <h2>11. Test your knowledge</h2>
+    <p class="subtitle">Check whether you understood the concepts.</p>
 
-<section id="reference">
-<h2>15. Quick API Reference</h2>
-<table>
-<tr><th>API</th><th>Purpose</th></tr>
-<tr><td>tick()</td><td>Timing and events</td></tr>
-<tr><td>clear()</td><td>Clear canvas</td></tr>
-<tr><td>fill()</td><td>Fill canvas</td></tr>
-<tr><td>fps()</td><td>FPS counter</td></tr>
-<tr><td>sleep()</td><td>Pause</td></tr>
-<tr><td>line()</td><td>Draw line</td></tr>
-<tr><td>circle()</td><td>Draw circle</td></tr>
-<tr><td>filled_circle()</td><td>Draw filled circle</td></tr>
-<tr><td>rect()</td><td>Draw rectangle</td></tr>
-<tr><td>filled_rect()</td><td>Draw filled rectangle</td></tr>
-<tr><td>polygon()</td><td>Draw polygon</td></tr>
-<tr><td>text()</td><td>Draw text</td></tr>
-<tr><td>Pt</td><td>Point and vector helper</td></tr>
-</table>
-<p>Official resources:</p>
-<a href="https://drawzero.org/animation/" target="_blank">DrawZero Animations</a><br>
-<a href="https://drawzero.org/examples/" target="_blank">Examples Gallery</a><br>
-<a href="https://drawzero.org/architecture/" target="_blank">Architecture</a>
+    <div class="card" id="quizContainer"></div>
+    <p id="quizScore" class="explanation"></p>
 </section>
-
-<footer>
-DRAWZERO ANIMATION LAB<br>
-The ultimate practical guide to Python animation.
-</footer>
 
 </main>
 </div>
 
+<footer>
+    DrawZero Animation Lab · Learn, experiment and create.
+</footer>
+
 <script>
-/* COPY BUTTONS */
-document.querySelectorAll('.copy').forEach(button => {
-    button.addEventListener('click', async () => {
-        const code = button.closest('.codebox').querySelector('pre').innerText;
-        try {
-            await navigator.clipboard.writeText(code);
-            button.textContent = 'Copied!';
-            setTimeout(() => button.textContent = 'Copy', 1200);
-        } catch {
-            button.textContent = 'Copy manually';
+function copyCode(button) {
+    const code = button.parentElement.querySelector("code").innerText;
+    navigator.clipboard.writeText(code);
+    button.textContent = "Copied!";
+    setTimeout(() => button.textContent = "Copy", 1200);
+}
+
+function setupCanvas(id) {
+    const canvas = document.getElementById(id);
+    const ctx = canvas.getContext("2d");
+    return {
+        canvas,
+        ctx,
+        width: canvas.width,
+        height: canvas.height
+    };
+}
+
+function circle(ctx, x, y, radius, color) {
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+}
+
+function line(ctx, x1, y1, x2, y2, color, width = 2) {
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+}
+
+function clearCanvas(ctx, width, height) {
+    ctx.clearRect(0, 0, width, height);
+}
+
+// MOVEMENT
+
+const movement = setupCanvas("movementCanvas");
+let movementX = 50;
+
+function resetMovement() {
+    movementX = 50;
+}
+
+function animateMovement() {
+    const speed = Number(document.getElementById("movementSpeed").value);
+    document.getElementById("movementSpeedValue").textContent = speed;
+
+    const {ctx, width, height} = movement;
+
+    clearCanvas(ctx, width, height);
+
+    line(ctx, 30, 130, 770, 130, "#293653", 2);
+
+    movementX += speed;
+    if (movementX > 770) movementX = 30;
+
+    circle(ctx, movementX, 130, 22, "#55e6c1");
+
+    requestAnimationFrame(animateMovement);
+}
+
+// SINE
+
+const sine = setupCanvas("sineCanvas");
+let sineTime = 0;
+
+function animateSine() {
+    const amplitude = Number(document.getElementById("sineAmplitude").value);
+    const frequency = Number(document.getElementById("sineFrequency").value);
+
+    document.getElementById("sineAmplitudeValue").textContent = amplitude;
+    document.getElementById("sineFrequencyValue").textContent = frequency;
+
+    const {ctx, width, height} = sine;
+    clearCanvas(ctx, width, height);
+
+    const middle = height / 2;
+
+    line(ctx, 0, middle, width, middle, "#293653");
+
+    ctx.beginPath();
+
+    for (let x = 0; x < width; x++) {
+        const y = middle + Math.sin(x * frequency / 100 + sineTime) * amplitude;
+
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+    }
+
+    ctx.strokeStyle = "#7c9cff";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    const x = 400;
+    const y = middle + Math.sin(x * frequency / 100 + sineTime) * amplitude;
+
+    circle(ctx, x, y, 10, "#55e6c1");
+
+    sineTime += 0.035;
+
+    requestAnimationFrame(animateSine);
+}
+
+// GRAVITY
+
+const gravity = setupCanvas("gravityCanvas");
+let ballY = 40;
+let ballVelocity = 0;
+
+function resetGravity() {
+    ballY = 40;
+    ballVelocity = 0;
+}
+
+function animateGravity() {
+    const g = Number(document.getElementById("gravityValue").value);
+    const bounce = Number(document.getElementById("bounceValue").value);
+
+    document.getElementById("gravityLabel").textContent = g.toFixed(1);
+    document.getElementById("bounceLabel").textContent = bounce.toFixed(2);
+
+    const {ctx, width, height} = gravity;
+    clearCanvas(ctx, width, height);
+
+    const ground = height - 30;
+
+    line(ctx, 0, ground, width, ground, "#55e6c1", 3);
+
+    ballVelocity += g;
+    ballY += ballVelocity;
+
+    if (ballY + 20 > ground) {
+        ballY = ground - 20;
+        ballVelocity *= -bounce;
+
+        if (Math.abs(ballVelocity) < 0.5) {
+            ballVelocity = 0;
         }
-    });
-});
-
-/* SIDEBAR SEARCH */
-document.getElementById('search').addEventListener('input', function() {
-    const query = this.value.toLowerCase();
-    document.querySelectorAll('aside a').forEach(link => {
-        link.style.display = link.textContent.toLowerCase().includes(query)
-            ? 'block' : 'none';
-    });
-});
-
-/* MOVEMENT PLAYGROUND */
-const canvas = document.getElementById('movement');
-const ctx = canvas.getContext('2d');
-
-let mode = 'linear';
-let frame = 0;
-
-const descriptions = {
-    linear: 'Linear movement: constant speed.',
-    wave: 'Sine wave: smooth vertical oscillation.',
-    circle: 'Circular movement using sine and cosine.',
-    bounce: 'Bouncing movement.'
-};
-
-document.querySelectorAll('[data-mode]').forEach(button => {
-    button.addEventListener('click', () => {
-        mode = button.dataset.mode;
-        document.getElementById('modeText').textContent = descriptions[mode];
-    });
-});
-
-function animate() {
-    const w = canvas.width;
-    const h = canvas.height;
-
-    ctx.clearRect(0, 0, w, h);
-
-    ctx.strokeStyle = '#1b2a40';
-
-    for (let x = 0; x < w; x += 50) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, h);
-        ctx.stroke();
     }
 
-    let x = 450;
-    let y = 250;
-    const t = frame * 0.025;
+    circle(ctx, width / 2, ballY, 20, "#ffae55");
 
-    if (mode === 'linear') {
-        x = 50 + (frame * 3) % 800;
+    requestAnimationFrame(animateGravity);
+}
+
+// CIRCULAR MOTION
+
+const circular = setupCanvas("circularCanvas");
+let orbitAngle = 0;
+
+function animateCircular() {
+    const radius = Number(document.getElementById("orbitRadius").value);
+    const speed = Number(document.getElementById("orbitSpeed").value);
+
+    document.getElementById("orbitRadiusValue").textContent = radius;
+    document.getElementById("orbitSpeedValue").textContent = speed;
+
+    const {ctx, width, height} = circular;
+    clearCanvas(ctx, width, height);
+
+    const cx = width / 2;
+    const cy = height / 2;
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.strokeStyle = "#293653";
+    ctx.stroke();
+
+    circle(ctx, cx, cy, 13, "#ffcf70");
+
+    const x = cx + Math.cos(orbitAngle) * radius;
+    const y = cy + Math.sin(orbitAngle) * radius;
+
+    line(ctx, cx, cy, x, y, "#52658c");
+    circle(ctx, x, y, 17, "#55e6c1");
+
+    orbitAngle += speed * 0.003;
+
+    requestAnimationFrame(animateCircular);
+}
+
+// EASING
+
+const easing = setupCanvas("easingCanvas");
+let easingTime = 0;
+let easingMode = "smooth";
+
+function ease(t) {
+    if (easingMode === "linear") return t;
+    if (easingMode === "easeIn") return t * t;
+    if (easingMode === "easeOut") return 1 - (1 - t) * (1 - t);
+    return t * t * (3 - 2 * t);
+}
+
+function animateEasing() {
+    const {ctx, width, height} = easing;
+    clearCanvas(ctx, width, height);
+
+    document.getElementById("easingLabel").textContent =
+        "Current mode: " + easingMode;
+
+    const start = 55;
+    const end = width - 55;
+    const t = easingTime;
+
+    const x = start + (end - start) * ease(t);
+
+    line(ctx, start, height / 2, end, height / 2, "#293653", 3);
+    circle(ctx, x, height / 2, 20, "#55e6c1");
+
+    easingTime += 0.006;
+
+    if (easingTime > 1) easingTime = 0;
+
+    requestAnimationFrame(animateEasing);
+}
+
+// TRAILS
+
+const trail = setupCanvas("trailCanvas");
+let trailX = 30;
+let trailHue = 170;
+
+function clearTrail() {
+    clearCanvas(trail.ctx, trail.width, trail.height);
+}
+
+function animateTrail() {
+    const strength = Number(document.getElementById("trailStrength").value);
+    document.getElementById("trailStrengthValue").textContent = strength;
+
+    const {ctx, width, height} = trail;
+
+    ctx.fillStyle = `rgba(8, 13, 25, ${strength / 100})`;
+    ctx.fillRect(0, 0, width, height);
+
+    trailX += 3;
+
+    if (trailX > width + 20) {
+        trailX = -20;
+        trailHue = (trailHue + 45) % 360;
     }
 
-    if (mode === 'wave') {
-        x = 50 + (frame * 2) % 800;
-        y = 250 + 140 * Math.sin(t * 2);
+    circle(ctx, trailX, height / 2, 14, `hsl(${trailHue}, 90%, 65%)`);
+
+    requestAnimationFrame(animateTrail);
+}
+
+// PARTICLES
+
+const particle = setupCanvas("particleCanvas");
+let particles = [];
+
+function explodeParticles() {
+    const count = Number(document.getElementById("particleCount").value);
+    document.getElementById("particleCountValue").textContent = count;
+
+    for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6 + 1;
+
+        particles.push({
+            x: particle.width / 2,
+            y: particle.height / 2,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 50 + Math.random() * 40,
+            maxLife: 90,
+            size: Math.random() * 4 + 2,
+            hue: Math.random() * 70 + 20
+        });
+    }
+}
+
+function clearParticles() {
+    particles = [];
+    clearCanvas(particle.ctx, particle.width, particle.height);
+}
+
+function animateParticles() {
+    const {ctx, width, height} = particle;
+
+    ctx.fillStyle = "rgba(8, 13, 25, 0.22)";
+    ctx.fillRect(0, 0, width, height);
+
+    for (let p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.035;
+        p.vx *= 0.99;
+        p.vy *= 0.99;
+        p.life--;
+
+        const opacity = Math.max(0, p.life / p.maxLife);
+
+        ctx.globalAlpha = opacity;
+        circle(ctx, p.x, p.y, p.size,
+            `hsl(${p.hue}, 100%, 60%)`);
     }
 
-    if (mode === 'circle') {
-        x = 450 + 160 * Math.cos(t);
-        y = 250 + 150 * Math.sin(t);
+    ctx.globalAlpha = 1;
+
+    particles = particles.filter(p => p.life > 0);
+
+    requestAnimationFrame(animateParticles);
+}
+
+// TRAJECTORY
+
+const trajectory = setupCanvas("trajectoryCanvas");
+
+let projectile = null;
+let predictedPath = [];
+
+function calculateTrajectory(vx, vy) {
+    const path = [];
+    let x = 50;
+    let y = trajectory.height - 30;
+    let currentVY = -vy;
+
+    for (let i = 0; i < 100; i++) {
+        x += vx;
+        y += currentVY;
+        currentVY += 0.28;
+
+        if (y > trajectory.height - 30) break;
+
+        path.push({x, y});
     }
 
-    if (mode === 'bounce') {
-        const v = (frame * 4) % 1600;
-        x = 50 + (v < 800 ? v : 1600 - v);
-        y = 250 + 80 * Math.sin(t * 2);
+    return path;
+}
+
+function launchProjectile() {
+    const vx = Number(document.getElementById("trajectoryVX").value);
+    const vy = Number(document.getElementById("trajectoryVY").value);
+
+    document.getElementById("trajectoryVXValue").textContent = vx;
+    document.getElementById("trajectoryVYValue").textContent = vy;
+
+    predictedPath = calculateTrajectory(vx, vy);
+
+    projectile = {
+        x: 50,
+        y: trajectory.height - 30,
+        vx: vx,
+        vy: -vy
+    };
+}
+
+function resetProjectile() {
+    projectile = null;
+    predictedPath = [];
+}
+
+function animateTrajectory() {
+    const {ctx, width, height} = trajectory;
+    clearCanvas(ctx, width, height);
+
+    const ground = height - 30;
+    line(ctx, 0, ground, width, ground, "#55e6c1", 3);
+
+    if (predictedPath.length > 0) {
+        for (let i = 0; i < predictedPath.length; i += 3) {
+            circle(ctx, predictedPath[i].x, predictedPath[i].y, 3, "#7c9cff");
+        }
+    }
+
+    if (projectile) {
+        projectile.x += projectile.vx;
+        projectile.y += projectile.vy;
+        projectile.vy += 0.28;
+
+        if (projectile.y > ground) {
+            projectile = null;
+        } else {
+            circle(ctx, projectile.x, projectile.y, 13, "#ffae55");
+        }
+    }
+
+    requestAnimationFrame(animateTrajectory);
+}
+
+// USER PLAYGROUND
+
+const userCanvas = setupCanvas("userCanvas");
+let userAnimation = null;
+let userTime = 0;
+let userDrawFunction = null;
+
+const defaultCode = `function draw() {
+    ctx.fillStyle = "#080d19";
+    ctx.fillRect(0, 0, width, height);
+
+    const x = width / 2 + Math.sin(time * 0.03) * 200;
+    const y = height / 2;
+
+    ctx.beginPath();
+    ctx.arc(x, y, 25, 0, Math.PI * 2);
+    ctx.fillStyle = "#55e6c1";
+    ctx.fill();
+}`;
+
+function stopUserCode() {
+    if (userAnimation) {
+        cancelAnimationFrame(userAnimation);
+        userAnimation = null;
+    }
+}
+
+function runUserCode() {
+    stopUserCode();
+
+    const code = document.getElementById("userCode").value;
+    const output = document.getElementById("userOutput");
+
+    try {
+        const compiled = new Function(
+            "ctx", "canvas", "width", "height", "time",
+            code + "\n; return typeof draw === 'function' ? draw : null;"
+        );
+
+        userDrawFunction = compiled(
+            userCanvas.ctx,
+            userCanvas.canvas,
+            userCanvas.width,
+            userCanvas.height,
+            0
+        );
+
+        if (!userDrawFunction) {
+            throw new Error("Your code must define a draw() function.");
+        }
+
+        userTime = 0;
+        output.textContent = "Running.";
+
+        function frame() {
+            try {
+                userDrawFunction = compiled(
+                    userCanvas.ctx,
+                    userCanvas.canvas,
+                    userCanvas.width,
+                    userCanvas.height,
+                    userTime
+                );
+
+                userDrawFunction();
+                userTime++;
+
+                userAnimation = requestAnimationFrame(frame);
+            } catch (error) {
+                stopUserCode();
+                output.textContent = "Error: " + error.message;
+            }
+        }
+
+        frame();
+
+    } catch (error) {
+        output.textContent = "Error: " + error.message;
+    }
+}
+
+function resetUserCode() {
+    stopUserCode();
+    document.getElementById("userCode").value = defaultCode;
+    clearCanvas(userCanvas.ctx, userCanvas.width, userCanvas.height);
+    document.getElementById("userOutput").textContent = "Editor reset.";
+}
+
+function loadExample(type) {
+    const examples = {
+        bounce: `let y = 50;
+let velocity = 0;
+
+function draw() {
+    ctx.fillStyle = "#080d19";
+    ctx.fillRect(0, 0, width, height);
+
+    velocity += 0.35;
+    y += velocity;
+
+    if (y > height - 25) {
+        y = height - 25;
+        velocity *= -0.85;
     }
 
     ctx.beginPath();
-    ctx.arc(x, y, 23, 0, Math.PI * 2);
-    ctx.fillStyle = '#5de4dc';
-    ctx.shadowColor = '#5de4dc';
-    ctx.shadowBlur = 22;
+    ctx.arc(width / 2, y, 25, 0, Math.PI * 2);
+    ctx.fillStyle = "#ffae55";
     ctx.fill();
-    ctx.shadowBlur = 0;
+}`,
+        orbit: `function draw() {
+    ctx.fillStyle = "#080d19";
+    ctx.fillRect(0, 0, width, height);
 
-    frame++;
-    requestAnimationFrame(animate);
+    const angle = time * 0.04;
+    const x = width / 2 + Math.cos(angle) * 100;
+    const y = height / 2 + Math.sin(angle) * 100;
+
+    ctx.beginPath();
+    ctx.arc(width / 2, height / 2, 100, 0, Math.PI * 2);
+    ctx.strokeStyle = "#293653";
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(x, y, 18, 0, Math.PI * 2);
+    ctx.fillStyle = "#55e6c1";
+    ctx.fill();
+}`,
+        wave: `function draw() {
+    ctx.fillStyle = "#080d19";
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.beginPath();
+
+    for (let x = 0; x < width; x++) {
+        const y = height / 2 + Math.sin(x * 0.02 + time * 0.05) * 80;
+
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+    }
+
+    ctx.strokeStyle = "#7c9cff";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+}`,
+        rain: `let drops = Array.from({length: 100}, () => ({
+    x: Math.random() * 800,
+    y: Math.random() * 350,
+    speed: Math.random() * 5 + 3
+}));
+
+function draw() {
+    ctx.fillStyle = "#080d19";
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.strokeStyle = "#7c9cff";
+    ctx.lineWidth = 2;
+
+    for (const drop of drops) {
+        ctx.beginPath();
+        ctx.moveTo(drop.x, drop.y);
+        ctx.lineTo(drop.x - 3, drop.y + 15);
+        ctx.stroke();
+
+        drop.y += drop.speed;
+
+        if (drop.y > height) {
+            drop.y = -20;
+            drop.x = Math.random() * width;
+        }
+    }
+}`
+    };
+
+    document.getElementById("userCode").value = examples[type];
+    runUserCode();
 }
 
-animate();
+// QUIZ
 
-/* QUIZ */
-document.querySelectorAll('.quiz button').forEach(button => {
-    button.addEventListener('click', () => {
-        const quiz = button.closest('.quiz');
-        quiz.querySelectorAll('button').forEach(b => {
-            b.classList.remove('correct', 'wrong');
+const questions = [
+    {
+        question: "What controls an object's horizontal position?",
+        answers: ["The x coordinate", "The radius", "The colour"],
+        correct: 0
+    },
+    {
+        question: "Which function is useful for oscillating movement?",
+        answers: ["random()", "sin()", "print()"],
+        correct: 1
+    },
+    {
+        question: "What happens when gravity is added to velocity?",
+        answers: [
+            "The object accelerates",
+            "The object disappears",
+            "The object changes colour"
+        ],
+        correct: 0
+    },
+    {
+        question: "What creates a fading trail?",
+        answers: [
+            "Drawing a transparent rectangle",
+            "Increasing the radius",
+            "Changing the x coordinate"
+        ],
+        correct: 0
+    },
+    {
+        question: "What are particle effects made from?",
+        answers: [
+            "One large object",
+            "Many small moving objects",
+            "Only text"
+        ],
+        correct: 1
+    }
+];
+
+let score = 0;
+
+function createQuiz() {
+    const container = document.getElementById("quizContainer");
+
+    questions.forEach((q, index) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "quiz-question";
+
+        const title = document.createElement("strong");
+        title.textContent = (index + 1) + ". " + q.question;
+        wrapper.appendChild(title);
+
+        q.answers.forEach((answer, answerIndex) => {
+            const button = document.createElement("button");
+            button.textContent = answer;
+
+            button.onclick = () => {
+                if (wrapper.dataset.answered) return;
+
+                wrapper.dataset.answered = "true";
+
+                if (answerIndex === q.correct) {
+                    button.classList.add("correct");
+                    score++;
+                } else {
+                    button.classList.add("wrong");
+                    wrapper.children[q.correct + 1].classList.add("correct");
+                }
+
+                document.getElementById("quizScore").textContent =
+                    "Score: " + score + " / " + questions.length;
+            };
+
+            wrapper.appendChild(button);
         });
 
-        const correct = button.dataset.answer === 'correct';
-        button.classList.add(correct ? 'correct' : 'wrong');
-
-        quiz.querySelector('.result').textContent =
-            correct ? 'Correct! Well done.' : 'Not quite. Try again!';
+        container.appendChild(wrapper);
     });
-});
+}
 
-/* ACTIVE SIDEBAR LINK */
-const links = [...document.querySelectorAll('aside a')];
+createQuiz();
 
-window.addEventListener('scroll', () => {
-    let current = '';
+// START ALL VISUALIZATIONS
 
-    document.querySelectorAll('main section, .hero').forEach(section => {
-        if (section.getBoundingClientRect().top < 150) {
-            current = section.id;
-        }
-    });
+animateMovement();
+animateSine();
+animateGravity();
+animateCircular();
+animateEasing();
+animateTrail();
+animateParticles();
+animateTrajectory();
 
-    links.forEach(link => {
-        link.classList.toggle(
-            'active',
-            link.getAttribute('href') === '#' + current
-        );
-    });
-});
 </script>
 
 </body>
